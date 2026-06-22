@@ -32,11 +32,16 @@ gpui-component-macros = { path = "crates/macros", version = "0.5.1" }
 gpui-component-assets = { path = "crates/assets", version = "0.5.1" }
 story = { path = "crates/story" }
 
-gpui = { git = "https://github.com/zed-industries/zed", rev = "1d217ee39d381ac101b7cf49d3d22451ac1093fe" }
-gpui_platform = { git = "https://github.com/zed-industries/zed", rev = "1d217ee39d381ac101b7cf49d3d22451ac1093fe", features = ["font-kit", "x11", "wayland", "runtime_shaders"] }
-gpui_web = { git = "https://github.com/zed-industries/zed", rev = "1d217ee39d381ac101b7cf49d3d22451ac1093fe" }
-gpui_macros = { git = "https://github.com/zed-industries/zed", rev = "1d217ee39d381ac101b7cf49d3d22451ac1093fe" }
-reqwest_client = { git = "https://github.com/zed-industries/zed", rev = "1d217ee39d381ac101b7cf49d3d22451ac1093fe" }
+# DREGG RE-POINT: upstream pins zed-industries/zed@1d217ee whose gpui/src is
+# byte-identical to our fork emberian/zed@407a6ff (our fork only patches
+# gpui_linux/platform/wgpu — the offscreen renderer — not the gpui API). Pointing
+# every zed-derived dep here at the SAME rev starbridge-v2 pins means cargo
+# resolves ONE gpui instance across the whole graph (gpui-component + cockpit).
+gpui = { git = "https://github.com/emberian/zed", rev = "407a6ffd977d82b828e392f92db5cb34edea9549" }
+gpui_platform = { git = "https://github.com/emberian/zed", rev = "407a6ffd977d82b828e392f92db5cb34edea9549", features = ["font-kit", "x11", "wayland", "runtime_shaders"] }
+gpui_web = { git = "https://github.com/emberian/zed", rev = "407a6ffd977d82b828e392f92db5cb34edea9549" }
+gpui_macros = { git = "https://github.com/emberian/zed", rev = "407a6ffd977d82b828e392f92db5cb34edea9549" }
+reqwest_client = { git = "https://github.com/emberian/zed", rev = "407a6ffd977d82b828e392f92db5cb34edea9549" }
 sum-tree = { version = "0.2.0", package = "zed-sum-tree" }
 # reqwest = { version = "0.12.15-zed", package = "zed-reqwest" }
 reqwest = { git = "https://github.com/zed-industries/reqwest.git", rev = "c15662463bda39148ba154100dd44d3fba5873a4", default-features = false, features = [
@@ -128,3 +133,16 @@ ignored = ["log", "anyhow", "serde"]
 [patch.crates-io]
 # Use stacker's psm version which may have better WASM support
 psm = { git = "https://github.com/rust-lang/stacker", branch = "master" }
+# DREGG: the same vendored pathfinder_simd 0.5.6 the breadstuffs workspace pins —
+# its build.rs no longer sets `pf_rustc_nightly`, selecting the portable SCALAR
+# path on aarch64 (the nightly portable-SIMD intrinsics upstream uses were removed
+# from current toolchains; without this the standalone build fails to compile
+# pathfinder_simd, transitive via gpui -> font-kit). Path is into the breadstuffs
+# checkout so this standalone build is green; the real consumer (starbridge-v2)
+# applies its own copy of the patch when it depends on `crates/ui` by path.
+pathfinder_simd = { path = "/Users/ember/dev/breadstuffs/starbridge-v2/vendor/pathfinder_simd" }
+# The zed monorepo our gpui fork lives in applies a `[patch.crates-io]` that
+# consumers MUST replicate (gpui's `util` crate calls `async-process`'s
+# fork-only `Child::adopt_raw_pid`). Same revs the breadstuffs workspace pins.
+async-process = { git = "https://github.com/zed-industries/async-process.git", rev = "0b6d6713570af61806e1e5cb40e0f757cb93fd9d" }
+async-task = { git = "https://github.com/smol-rs/async-task.git", rev = "b4486cd71e4e94fbda54ce6302444de14f4d190e" }
