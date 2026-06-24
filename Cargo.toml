@@ -37,11 +37,11 @@ story = { path = "crates/story" }
 # gpui_linux/platform/wgpu — the offscreen renderer — not the gpui API). Pointing
 # every zed-derived dep here at the SAME rev starbridge-v2 pins means cargo
 # resolves ONE gpui instance across the whole graph (gpui-component + cockpit).
-gpui = { git = "https://github.com/emberian/zed", rev = "407a6ffd977d82b828e392f92db5cb34edea9549" }
-gpui_platform = { git = "https://github.com/emberian/zed", rev = "407a6ffd977d82b828e392f92db5cb34edea9549", features = ["font-kit", "x11", "wayland", "runtime_shaders"] }
-gpui_web = { git = "https://github.com/emberian/zed", rev = "407a6ffd977d82b828e392f92db5cb34edea9549" }
-gpui_macros = { git = "https://github.com/emberian/zed", rev = "407a6ffd977d82b828e392f92db5cb34edea9549" }
-reqwest_client = { git = "https://github.com/emberian/zed", rev = "407a6ffd977d82b828e392f92db5cb34edea9549" }
+gpui = { git = "https://github.com/emberian/zed", rev = "54fbcb6943" }
+gpui_platform = { git = "https://github.com/emberian/zed", rev = "54fbcb6943", features = ["font-kit", "x11", "wayland", "runtime_shaders"] }
+gpui_web = { git = "https://github.com/emberian/zed", rev = "54fbcb6943" }
+gpui_macros = { git = "https://github.com/emberian/zed", rev = "54fbcb6943" }
+reqwest_client = { git = "https://github.com/emberian/zed", rev = "54fbcb6943" }
 sum-tree = { version = "0.2.0", package = "zed-sum-tree" }
 # reqwest = { version = "0.12.15-zed", package = "zed-reqwest" }
 reqwest = { git = "https://github.com/zed-industries/reqwest.git", rev = "c15662463bda39148ba154100dd44d3fba5873a4", default-features = false, features = [
