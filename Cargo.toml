@@ -37,11 +37,14 @@ story = { path = "crates/story" }
 # gpui_linux/platform/wgpu — the offscreen renderer — not the gpui API). Pointing
 # every zed-derived dep here at the SAME rev starbridge-v2 pins means cargo
 # resolves ONE gpui instance across the whole graph (gpui-component + cockpit).
-gpui = { git = "https://github.com/emberian/zed", rev = "54fbcb6943" }
-gpui_platform = { git = "https://github.com/emberian/zed", rev = "54fbcb6943", features = ["font-kit", "x11", "wayland", "runtime_shaders"] }
-gpui_web = { git = "https://github.com/emberian/zed", rev = "54fbcb6943" }
-gpui_macros = { git = "https://github.com/emberian/zed", rev = "54fbcb6943" }
-reqwest_client = { git = "https://github.com/emberian/zed", rev = "54fbcb6943" }
+# adb9026524 = 54fbcb6943 + ONE additive commit (the gpui_android PlatformAndroid
+# backend, android-cfg-gated only — the gpui/gpui_platform API for macOS/linux/wasm
+# is unchanged), bumped to unify the workspace on the android-backend rev.
+gpui = { git = "https://github.com/emberian/zed", rev = "adb9026524" }
+gpui_platform = { git = "https://github.com/emberian/zed", rev = "adb9026524", features = ["font-kit", "x11", "wayland", "runtime_shaders"] }
+gpui_web = { git = "https://github.com/emberian/zed", rev = "adb9026524" }
+gpui_macros = { git = "https://github.com/emberian/zed", rev = "adb9026524" }
+reqwest_client = { git = "https://github.com/emberian/zed", rev = "adb9026524" }
 sum-tree = { version = "0.2.0", package = "zed-sum-tree" }
 # reqwest = { version = "0.12.15-zed", package = "zed-reqwest" }
 reqwest = { git = "https://github.com/zed-industries/reqwest.git", rev = "c15662463bda39148ba154100dd44d3fba5873a4", default-features = false, features = [
